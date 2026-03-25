@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Produtos - Painel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <h1 class="logo">
+        <span class="material-symbols-outlined">inventory_2</span>
+        API Produtos
+      </h1>
+      <div id="user-area">
+        <button id="btn-mostrar-login" class="btn btn-outline" onclick="mostrarLogin()">
+          <span class="material-symbols-outlined">login</span> Entrar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Modal Login -->
+  <div id="modal-overlay" class="modal-overlay" onclick="fecharModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-fechar" onclick="fecharModal()">&times;</button>
+      <div id="form-login-container">
+        <h2>Entrar</h2>
+        <form id="form-login" onsubmit="fazerLogin(event)">
+          <div class="campo">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required placeholder="seu@email.com">
+          </div>
+          <div class="campo">
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" required placeholder="Sua senha" minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+          <p class="texto-auxiliar">Nao tem conta? <a href="#" onclick="mostrarRegistro(event)">Criar conta</a></p>
+        </form>
+      </div>
+      <div id="form-registro-container" style="display:none">
+        <h2>Criar conta</h2>
+        <form id="form-registro" onsubmit="fazerRegistro(event)">
+          <div class="campo">
+            <label for="reg-nome">Nome</label>
+            <input type="text" id="reg-nome" required placeholder="Seu nome">
+          </div>
+          <div class="campo">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" required placeholder="seu@email.com">
+          </div>
+          <div class="campo">
+            <label for="reg-senha">Senha</label>
+            <input type="password" id="reg-senha" required placeholder="Min. 6 caracteres" minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Criar conta</button>
+          <p class="texto-auxiliar">Ja tem conta? <a href="#" onclick="mostrarLoginForm(event)">Entrar</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Formulario de produto (so aparece logado) -->
+    <section id="painel-admin" class="painel-admin" style="display:none">
+      <h2>Novo Produto</h2>
+      <form id="form-produto" onsubmit="criarProduto(event)">
+        <div class="form-grid">
+          <div class="campo">
+            <label for="prod-nome">Nome</label>
+            <input type="text" id="prod-nome" name="nome" required placeholder="Nome do produto">
+          </div>
+          <div class="campo">
+            <label for="prod-preco">Preco (R$)</label>
+            <input type="number" id="prod-preco" name="preco" step="0.01" min="0" required placeholder="0.00">
+          </div>
+          <div class="campo">
+            <label for="prod-categoria">Categoria</label>
+            <select id="prod-categoria" name="categoria" required>
+              <option value="">Selecione</option>
+              <option value="Eletronicos">Eletronicos</option>
+              <option value="Roupas">Roupas</option>
+              <option value="Alimentos">Alimentos</option>
+              <option value="Livros">Livros</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="prod-estoque">Estoque</label>
+            <input type="number" id="prod-estoque" name="estoque" min="0" value="0">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="prod-descricao">Descricao</label>
+          <textarea id="prod-descricao" name="descricao" rows="2" placeholder="Descricao do produto (opcional)"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <span class="material-symbols-outlined">add</span> Adicionar Produto
+        </button>
+      </form>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filtros">
+      <select id="filtro-categoria" onchange="carregarProdutos()">
+        <option value="">Todas as categorias</option>
+        <option value="Eletronicos">Eletronicos</option>
+        <option value="Roupas">Roupas</option>
+        <option value="Alimentos">Alimentos</option>
+        <option value="Livros">Livros</option>
+        <option value="Outros">Outros</option>
+      </select>
+      <select id="filtro-ordem" onchange="carregarProdutos()">
+        <option value="">Mais recentes</option>
+        <option value="preco">Menor preco</option>
+      </select>
+    </section>
+
+    <!-- Mensagem -->
+    <div id="mensagem" class="mensagem" style="display:none"></div>
+
+    <!-- Lista de produtos -->
+    <section id="lista-produtos" class="grid-produtos">
+      <p class="loading">Carregando produtos...</p>
+    </section>
+
+    <!-- Paginacao -->
+    <div id="paginacao" class="paginacao"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>API Produtos - Projeto FATEC Programacao Web</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
